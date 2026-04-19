@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault Pharma – Your Trusted Health Partner</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">💊</div>
+    <div class="logo-text">Medi<span>Vault</span></div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions" id="navActions">
+    <a href="wishlist.html" class="nav-cart" id="wishlistIcon" style="margin-right:0.25rem;">
+      🤍
+      <span class="cart-badge" id="wishlistBadge" style="display:none">0</span>
+    </a>
+    <a href="cart.html" class="nav-cart" id="cartIcon">
+      🛒
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </a>
+    <div id="authArea"></div>
+  </div>
+
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-particles"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        India's Trusted Pharma Platform
+      </div>
+      <h1 class="hero-title">
+        Your Health,
+        <span class="highlight">Our Priority</span>
+      </h1>
+      <p class="hero-desc">
+        Premium quality medicines, supplements, and healthcare products delivered to your doorstep.
+        Certified, authentic, and trusted by 50,000+ customers.
+      </p>
+      <div class="hero-actions">
+        <a href="shop.html" class="btn-primary">
+          🛒 Shop Now
+        </a>
+        <a href="about.html" class="btn-outline">
+          Learn More →
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-count="5000" data-suffix="+">0+</span>
+          <span class="stat-label">Products</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="50000" data-suffix="+">0+</span>
+          <span class="stat-label">Customers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="20" data-suffix="yrs">0yrs</span>
+          <span class="stat-label">Experience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="99" data-suffix="%">0%</span>
+          <span class="stat-label">Authentic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hero-pills-grid">
+          <div class="pill-card"><span class="pill-icon">💊</span><span class="pill-name">Medicines</span></div>
+          <div class="pill-card"><span class="pill-icon">🧴</span><span class="pill-name">Skincare</span></div>
+          <div class="pill-card"><span class="pill-icon">🌿</span><span class="pill-name">Herbal</span></div>
+          <div class="pill-card"><span class="pill-icon">🦷</span><span class="pill-name">Dental</span></div>
+          <div class="pill-card"><span class="pill-icon">💉</span><span class="pill-name">Vitamins</span></div>
+          <div class="pill-card"><span class="pill-icon">🩺</span><span class="pill-name">Devices</span></div>
+        </div>
+        <div class="hero-offer-tag">
+          <span class="offer-icon">🎁</span>
+          <div class="offer-text">
+            <h4>Free Shipping on orders ₹500+</h4>
+            <p>Pan India delivery in 2-3 business days</p>
+          </div>
+        </div>
+      </div>
+      <div class="floating-badge-1">
+        <span class="badge-icon">✅</span>
+        <div class="badge-info">
+          <h5>WHO-GMP Certified</h5>
+          <p>All products verified</p>
+        </div>
+      </div>
+      <div class="floating-badge-2">
+        <span class="badge-icon">⚡</span>
+        <div class="badge-info">
+          <h5>Express Delivery</h5>
+          <p>Same day in select cities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES STRIP ============ -->
+<section class="section" style="padding:2.5rem 2rem;background:var(--c1);">
+  <div class="container">
+    <div class="features-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="feature-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.08);">
+        <span class="feature-icon">🚚</span>
+        <div class="feature-title" style="color:var(--white);">Free Shipping</div>
+        <div class="feature-text" style="color:rgba(255,255,255,0.6);">On orders above ₹500 pan India</div>
+      </div>
+      <div class="feature-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.08);">
+        <span class="feature-icon">🔒</span>
+        <div class="feature-title" style="color:var(--white);">100% Secure</div>
+        <div class="feature-text" style="color:rgba(255,255,255,0.6);">Encrypted & safe transactions</div>
+      </div>
+      <div class="feature-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.08);">
+        <span class="feature-icon">🌿</span>
+        <div class="feature-title" style="color:var(--white);">Authentic Products</div>
+        <div class="feature-text" style="color:rgba(255,255,255,0.6);">Directly from manufacturers</div>
+      </div>
+      <div class="feature-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.08);">
+        <span class="feature-icon">📞</span>
+        <div class="feature-title" style="color:var(--white);">24/7 Support</div>
+        <div class="feature-text" style="color:rgba(255,255,255,0.6);">Expert pharmacists available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Browse by Category</span>
+      <h2 class="section-title">Find What You Need</h2>
+      <p class="section-subtitle">Explore our comprehensive range of pharmaceutical and healthcare products</p>
+    </div>
+    <div class="categories-grid">
+      <a href="shop.html?cat=medicines" class="category-card reveal">
+        <span class="category-icon">💊</span>
+        <div class="category-name">Medicines</div>
+        <div class="category-count">1,200+ products</div>
+      </a>
+      <a href="shop.html?cat=vitamins" class="category-card reveal">
+        <span class="category-icon">💉</span>
+        <div class="category-name">Vitamins</div>
+        <div class="category-count">300+ products</div>
+      </a>
+      <a href="shop.html?cat=skincare" class="category-card reveal">
+        <span class="category-icon">🧴</span>
+        <div class="category-name">Skincare</div>
+        <div class="category-count">450+ products</div>
+      </a>
+      <a href="shop.html?cat=herbal" class="category-card reveal">
+        <span class="category-icon">🌿</span>
+        <div class="category-name">Herbal</div>
+        <div class="category-count">600+ products</div>
+      </a>
+      <a href="shop.html?cat=dental" class="category-card reveal">
+        <span class="category-icon">🦷</span>
+        <div class="category-name">Dental</div>
+        <div class="category-count">180+ products</div>
+      </a>
+      <a href="shop.html?cat=devices" class="category-card reveal">
+        <span class="category-icon">🩺</span>
+        <div class="category-name">Devices</div>
+        <div class="category-count">90+ products</div>
+      </a>
+      <a href="shop.html?cat=babycare" class="category-card reveal">
+        <span class="category-icon">👶</span>
+        <div class="category-name">Baby Care</div>
+        <div class="category-count">200+ products</div>
+      </a>
+      <a href="shop.html?cat=nutrition" class="category-card reveal">
+        <span class="category-icon">🥗</span>
+        <div class="category-name">Nutrition</div>
+        <div class="category-count">350+ products</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Best Sellers</span>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Our most popular and highly rated pharmaceutical products</p>
+    </div>
+    <div class="products-grid" id="featuredProducts"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="shop.html" class="btn-primary">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT STRIP ============ -->
+<section class="section" style="background:linear-gradient(135deg,var(--c2),var(--c4));color:white;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div class="reveal">
+        <span class="section-tag" style="color:var(--c10);">About MediVault</span>
+        <h2 class="section-title" style="color:white;">20+ Years of Healthcare Excellence</h2>
+        <p style="color:rgba(255,255,255,0.75);line-height:1.8;margin-bottom:1.5rem;">
+          MediVault Pharma has been at the forefront of pharmaceutical distribution since 2004.
+          We work directly with WHO-GMP certified manufacturers to bring you authentic, high-quality
+          healthcare products at competitive prices.
+        </p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;">
+          <li style="color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:0.75rem;">
+            <span style="color:var(--c9)">✓</span> ISO 9001:2015 Certified Company
+          </li>
+          <li style="color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:0.75rem;">
+            <span style="color:var(--c9)">✓</span> Drug License No. MH-MUM-2004-PH-1842
+          </li>
+          <li style="color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:0.75rem;">
+            <span style="color:var(--c9)">✓</span> FSSAI Certified Food Supplement Distributor
+          </li>
+        </ul>
+        <a href="about.html" class="btn-outline" style="margin-top:2rem;display:inline-flex;">
+          Learn More About Us →
+        </a>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);">
+          <div style="font-size:2.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--c10);" data-count="5000" data-suffix="+">0+</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:0.4rem;">Products Available</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);">
+          <div style="font-size:2.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--c10);" data-count="500" data-suffix="+">0+</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:0.4rem;">Partner Manufacturers</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);">
+          <div style="font-size:2.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--c10);" data-count="50000" data-suffix="+">0+</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:0.4rem;">Happy Customers</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);">
+          <div style="font-size:2.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--c10);" data-count="20" data-suffix="+">0+</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:0.4rem;">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Health Blog</span>
+      <h2 class="section-title">Latest Health Insights</h2>
+      <p class="section-subtitle">Expert advice from our certified pharmacists and healthcare professionals</p>
+    </div>
+    <div class="blog-grid">
+      <a href="blog-detail.html?id=1" class="blog-card reveal">
+        <div class="blog-img">🏃</div>
+        <div class="blog-body">
+          <span class="blog-tag">Wellness</span>
+          <h3 class="blog-title">10 Essential Vitamins for a Strong Immune System</h3>
+          <div class="blog-meta"><span>📅 Dec 15, 2024</span><span>⏱ 5 min read</span></div>
+        </div>
+      </a>
+      <a href="blog-detail.html?id=2" class="blog-card reveal">
+        <div class="blog-img">💊</div>
+        <div class="blog-body">
+          <span class="blog-tag">Medicine</span>
+          <h3 class="blog-title">Understanding Generic vs Brand Medicines: What You Need to Know</h3>
+          <div class="blog-meta"><span>📅 Dec 10, 2024</span><span>⏱ 7 min read</span></div>
+        </div>
+      </a>
+      <a href="blog-detail.html?id=3" class="blog-card reveal">
+        <div class="blog-img">🌿</div>
+        <div class="blog-body">
+          <span class="blog-tag">Herbal</span>
+          <h3 class="blog-title">Ayurvedic Remedies That Actually Work – Science-Backed Evidence</h3>
+          <div class="blog-meta"><span>📅 Dec 5, 2024</span><span>⏱ 6 min read</span></div>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="blog.html" class="btn-primary">Read All Articles →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <h2>Stay Healthy, Stay Informed</h2>
+    <p>Subscribe to our newsletter for health tips, exclusive offers, and new product launches</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Enter your email address" id="nlEmail" required>
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">💊 MediVault Pharma</span>
+      <p>India's most trusted pharmaceutical platform. Bringing quality healthcare products to every doorstep since 2004.</p>
+      <!-- Contact Info -->
+      <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.6rem;">
+        <a href="tel:+919913357791"
+           style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);
+                  text-decoration:none;font-size:0.85rem;transition:color .2s;"
+           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.75)'">
+          <span style="width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:8px;
+                       display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">📞</span>
+          +91 99133 57791
+        </a>
+        <a href="mailto:support@medivault.in"
+           style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);
+                  text-decoration:none;font-size:0.85rem;transition:color .2s;"
+           onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.75)'">
+          <span style="width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:8px;
+                       display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">📧</span>
+          parmarkrina1310@gmail.com
+        </a>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:0.85rem;">
+          <span style="width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:8px;
+                       display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🕐</span>
+          Mon–Sat, 9 AM – 6 PM
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div style="margin-top:1.5rem;display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+                    border-radius:8px;padding:6px 10px;font-size:0.72rem;color:rgba(255,255,255,0.7);
+                    display:flex;align-items:center;gap:5px;">
+          ✅ ISO 9001 Certified
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+                    border-radius:8px;padding:6px 10px;font-size:0.72rem;color:rgba(255,255,255,0.7);
+                    display:flex;align-items:center;gap:5px;">
+          🔒 SSL Secured
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+                    border-radius:8px;padding:6px 10px;font-size:0.72rem;color:rgba(255,255,255,0.7);
+                    display:flex;align-items:center;gap:5px;">
+          🌿 WHO-GMP
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+                    border-radius:8px;padding:6px 10px;font-size:0.72rem;color:rgba(255,255,255,0.7);
+                    display:flex;align-items:center;gap:5px;">
+           Made in India
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul class="footer-links">
+        <li><a href="shop.html?cat=medicines">Medicines</a></li>
+        <li><a href="shop.html?cat=vitamins">Vitamins</a></li>
+        <li><a href="shop.html?cat=herbal">Herbal</a></li>
+        <li><a href="shop.html?cat=skincare">Skincare</a></li>
+        <li><a href="shop.html?cat=devices">Devices</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 MediVault Pharma. All rights reserved.</span>
+    <span>Drug License: MH-MUM-2004-PH-1842 | GSTIN: 27ABCDE1234F1Z5</span>
+  </div>
+</footer>
+
+<!-- ============ AUTH MODALS ============ -->
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-logo">
+      <h2>Welcome Back 👋</h2>
+      <p>Sign in to your MediVault account</p>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-group">
+          <span class="input-icon">📧</span>
+          <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com">
+        </div>
+        <span class="field-error" id="loginEmailError"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-group" style="position:relative;">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter password">
+          <button type="button" class="input-toggle" onclick="togglePassword('loginPassword')">👁</button>
+        </div>
+        <span class="field-error" id="loginPasswordError"></span>
+      </div>
+      <div style="text-align:right;margin-bottom:1.2rem;">
+        <a href="#" onclick="switchToForgot()" style="font-size:0.82rem;color:var(--c5);text-decoration:none;">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-full">Sign In →</button>
+    </form>
+    <div class="auth-divider">or</div>
+    <div class="auth-switch">
+      Don't have an account? <a href="#" onclick="switchToRegister()">Create one</a>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <div class="modal-logo">
+      <h2>Create Account 🏥</h2>
+      <p>Join thousands of healthy customers</p>
+    </div>
+
+    <!-- Step 1: Registration Form -->
+    <div id="regStep1">
+      <form onsubmit="handleSendOtp(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <div class="input-group">
+            <span class="input-icon">👤</span>
+            <input type="text" id="regName" class="form-input" placeholder="Your full name">
+          </div>
+          <span class="field-error" id="regNameError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input type="email" id="regEmail" class="form-input" placeholder="you@gmail.com">
+          </div>
+          <span class="field-error" id="regEmailError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group" style="position:relative;">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" class="form-input" placeholder="Min. 8 characters">
+            <button type="button" class="input-toggle" onclick="togglePassword('regPassword')">👁</button>
+          </div>
+          <span class="field-error" id="regPasswordError"></span>
+        </div>
+        <button type="submit" class="btn-full">Send OTP to Email 📧</button>
+      </form>
+    </div>
+
+    <!-- Step 2: OTP Verification -->
+    <div id="regStep2" style="display:none">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;">📬</div>
+        <p style="color:var(--text-mid);font-size:0.9rem;">OTP sent to <strong id="otpEmail"></strong></p>
+        <p style="color:var(--text-light);font-size:0.82rem;margin-top:0.4rem;">Please check your inbox and spam folder</p>
+      </div>
+      <form onsubmit="handleVerifyOtp(event)">
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric">
+        </div>
+        <div class="otp-timer">
+          OTP expires in: <span id="otpCountdown">02:00</span>
+        </div>
+        <button type="submit" class="btn-full" style="margin-top:1.5rem;">Verify & Create Account ✓</button>
+      </form>
+      <div style="text-align:center;margin-top:1rem;">
+        <button onclick="resendOtp()" style="background:none;border:none;color:var(--c5);cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;">
+          Didn't receive? Resend OTP
+        </button>
+      </div>
+    </div>
+
+    <div class="auth-switch" id="regSwitch">
+      Already have an account? <a href="#" onclick="switchToLogin()">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-overlay" id="forgotModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('forgotModal')">✕</button>
+    <div class="modal-logo">
+      <h2>Reset Password 🔑</h2>
+      <p>We'll send you a reset OTP</p>
+    </div>
+    <div id="fpStep1">
+      <form onsubmit="handleForgotPassword(event)">
+        <div class="form-group">
+          <label class="form-label">Registered Email</label>
+          <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input type="email" id="fpEmail" class="form-input" placeholder="you@gmail.com">
+          </div>
+          <span class="field-error" id="fpEmailError"></span>
+        </div>
+        <button type="submit" class="btn-full">Send Reset OTP →</button>
+      </form>
+    </div>
+    <div id="fpStep2" style="display:none">
+      <p style="text-align:center;color:var(--text-mid);margin-bottom:1.5rem;">Enter the 6-digit OTP sent to your email</p>
+      <div class="otp-inputs">
+        <input type="text" maxlength="1" class="otp-input fp-otp" inputmode="numeric">
+        <input type="text" maxlength="1" class="otp-input fp-otp" inputmode="numeric">
+        <input type="text" maxlength="1" class="otp-input fp-otp" inputmode="numeric">
+        <input type="text" maxlength="1" class="otp-input fp-otp" inputmode="numeric">
+        <input type="text" maxlength="1" class="otp-input fp-otp" inputmode="numeric">
+        <input type="text" maxlength="1" class="otp-input fp-otp" inputmode="numeric">
+      </div>
+      <div class="form-group" style="margin-top:1rem;">
+        <label class="form-label">New Password</label>
+        <div class="input-group" style="position:relative;">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="fpNewPassword" class="form-input" placeholder="New password">
+          <button type="button" class="input-toggle" onclick="togglePassword('fpNewPassword')">👁</button>
+        </div>
+      </div>
+      <button class="btn-full" onclick="handleResetPassword()">Reset Password ✓</button>
+    </div>
+    <div class="auth-switch">
+      Remember it? <a href="#" onclick="switchToLogin()">Back to Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/main.js"></script>
+<script>
+  const SAMPLE_PRODUCTS = [
+    { id: 1, name: 'Ashwagandha KSM-66 Extract', category: 'Herbal', price: 349, oldPrice: 499, emoji: '🌿', badge: 'Best Seller', desc: 'Premium adaptogenic herb for stress relief and vitality' },
+    { id: 2, name: 'Vitamin D3 + K2 Capsules', category: 'Vitamins', price: 299, oldPrice: 399, emoji: '💊', badge: 'New', desc: 'Essential vitamin combo for bone health and immunity' },
+    { id: 3, name: 'Omega-3 Fish Oil 1000mg', category: 'Nutrition', price: 449, oldPrice: 599, emoji: '🐟', badge: 'Sale', desc: 'High-potency EPA/DHA for heart and brain health' },
+    { id: 4, name: 'Probiotic 10 Billion CFU', category: 'Supplements', price: 399, oldPrice: 499, emoji: '🦠', badge: null, desc: 'Multi-strain probiotic for gut health and digestion' },
+    { id: 5, name: 'Biotin 10000mcg Tablets', category: 'Vitamins', price: 249, oldPrice: 349, emoji: '💉', badge: 'Sale', desc: 'High-potency biotin for hair, skin and nail health' },
+    { id: 6, name: 'Neem Face Wash 100ml', category: 'Skincare', price: 149, oldPrice: 199, emoji: '🧴', badge: 'Herbal', desc: 'Natural antibacterial face wash for clear skin' },
+    { id: 7, name: 'Zinc Gluconate 50mg', category: 'Vitamins', price: 179, oldPrice: 229, emoji: '⚡', badge: null, desc: 'Essential mineral for immunity and wound healing' },
+    { id: 8, name: 'Turmeric Curcumin 95%', category: 'Herbal', price: 329, oldPrice: 449, emoji: '🌟', badge: 'Best Seller', desc: 'Standardized extract with BioPerine for absorption' },
+  ];
+
+  // Same image helpers as shop.html
+  function productImageHTML(p) {
+    if (p.imageUrl) {
+      return `
+        <div class="img-skeleton" id="skel-${p.id}"></div>
+        <img
+          class="product-real-img"
+          src="${p.imageUrl}"
+          alt="${(p.name || '').replace(/"/g, '&quot;')}"
+          loading="lazy"
+          onload="removeSkeleton(${p.id})"
+          onerror="imgFallback(this, ${p.id}, '${p.emoji || '💊'}')"
+        />`;
+    }
+    return `<span class="product-emoji">${p.emoji || '💊'}</span>`;
+  }
+
+  function removeSkeleton(id) {
+    const s = document.getElementById('skel-' + id);
+    if (s) s.remove();
+  }
+
+  function imgFallback(img, id, emoji) {
+    removeSkeleton(id);
+    img.style.display = 'none';
+    const wrap = img.closest('.product-img-wrap');
+    if (wrap) {
+      const span = document.createElement('span');
+      span.className = 'product-emoji';
+      span.textContent = emoji;
+      wrap.appendChild(span);
+    }
+  }
+
+  // Wishlist helpers
+  function getWishlist() {
+    return JSON.parse(localStorage.getItem('wishlist') || '[]');
+  }
+
+  function isInWishlist(id) {
+    return getWishlist().some(p => p.id === id);
+  }
+
+  function updateWishlistBadge() {
+    const badge = document.getElementById('wishlistBadge');
+    if (badge) {
+      const count = getWishlist().length;
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+  }
+
+  function toggleWishlist(id) {
+    const product = HOME_PRODUCTS.find(p => p.id === id);
+    if (!product) return;
+    let wishlist = getWishlist();
+    const exists = wishlist.some(p => p.id === id);
+    if (exists) {
+      wishlist = wishlist.filter(p => p.id !== id);
+      showToast('Removed from wishlist', 'info');
+    } else {
+      wishlist.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        oldPrice: product.oldPrice || null,
+        emoji: product.emoji || '💊',
+        category: product.category,
+        desc: product.desc || product.description || '',
+        badge: product.badge || null,
+        imageUrl: product.imageUrl || null
+      });
+      showToast('Added to wishlist ❤️', 'success');
+    }
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    updateWishlistBadge();
+    const btn = document.querySelector(`.product-wishlist[data-id="${id}"]`);
+    if (btn) btn.textContent = exists ? '🤍' : '❤️';
+  }
+
+  // Store loaded products so toggleWishlist can find them
+  let HOME_PRODUCTS = [];
+
+  async function loadFeaturedProducts() {
+    const container = document.getElementById('featuredProducts');
+    let products = SAMPLE_PRODUCTS;
+
+    try {
+      const res = await fetch(`${API_BASE}/products/featured`);
+      if (res.ok) products = await res.json();
+    } catch (e) { /* Use fallback */ }
+
+    // Store for wishlist reference
+    HOME_PRODUCTS = products.slice(0, 8).map(p => ({
+      ...p,
+      desc: p.description || p.desc || ''
+    }));
+
+    container.innerHTML = HOME_PRODUCTS.map(p => {
+      const inWishlist = isInWishlist(p.id);
+      return `
+        <div class="product-card reveal" data-name="${p.name}" data-category="${p.category}">
+          <div class="product-img-wrap">
+            ${productImageHTML(p)}
+            ${p.badge ? `<span class="product-badge ${p.badge === 'Sale' ? 'sale' : ''}">${p.badge}</span>` : ''}
+            <button class="product-wishlist"
+              data-id="${p.id}"
+              onclick="event.stopPropagation(); toggleWishlist(${p.id})">
+              ${inWishlist ? '❤️' : '🤍'}
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">${p.category}</div>
+            <h3 class="product-name">${p.name}</h3>
+            <p class="product-desc">${p.desc || p.description || ''}</p>
+            <div class="product-footer">
+              <div class="product-price">
+                ₹${p.price}
+                ${p.oldPrice ? `<span class="old-price">₹${p.oldPrice}</span>` : ''}
+              </div>
+              <button class="btn-add-cart"
+                onclick="addToCart({id:${p.id},name:'${(p.name||'').replace(/'/g,"\\'")}',price:${p.price},emoji:'${p.emoji||'💊'}',category:'${p.category}'})">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    initScrollReveal();
+  }
+
+  function switchToRegister() {
+    closeModal('loginModal');
+    setTimeout(() => openModal('registerModal'), 200);
+  }
+  function switchToLogin() {
+    closeModal('registerModal');
+    closeModal('forgotModal');
+    setTimeout(() => openModal('loginModal'), 200);
+  }
+  function switchToForgot() {
+    closeModal('loginModal');
+    setTimeout(() => openModal('forgotModal'), 200);
+  }
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const email = document.getElementById('nlEmail').value;
+    if (email) showToast('🎉 Subscribed successfully! Welcome aboard!', 'success');
+  }
+
+  // Also add the same CSS as shop.html for images
+  const style = document.createElement('style');
+  style.textContent = `
+    .product-img-wrap {
+      position: relative;
+      height: 200px;
+      background: linear-gradient(135deg, var(--light-bg), #E8F4FD);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img-wrap .product-real-img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform 0.4s ease; display: block;
+    }
+    .product-card:hover .product-real-img { transform: scale(1.08); }
+    .product-img-wrap .product-emoji {
+      font-size: 5rem; transition: var(--transition); line-height: 1;
+    }
+    .product-card:hover .product-emoji { transform: scale(1.15) rotate(-5deg); }
+    .img-skeleton {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, #f0f4f8 25%, #e2e8f0 50%, #f0f4f8 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  updateWishlistBadge();
+  loadFeaturedProducts();
+</script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

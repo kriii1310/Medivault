@@ -1,0 +1,976 @@
+/* ============================================================
+   MEDIVAULT PHARMA — FULL RESPONSIVE STYLESHEET
+   Covers: Mobile (< 480px), Tablet (481–768px), Laptop (769–1024px)
+   ONLY CSS — No HTML / JS / backend changes
+   ============================================================ */
+
+/* ──────────────────────────────────────────────────────────────
+   BASE UTILITY RESETS
+────────────────────────────────────────────────────────────── */
+img, video, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   LAPTOP / SMALL DESKTOP  (≤ 1200px)
+────────────────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .hero-grid {
+    gap: 2.5rem;
+    padding: 3rem 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   TABLET LANDSCAPE / SMALL LAPTOP  (≤ 1024px)
+────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* NAVBAR */
+  .navbar {
+    padding: 0 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1.2rem;
+  }
+
+  /* HERO */
+  .hero-grid {
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 4rem 1.5rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    gap: 2.5rem;
+  }
+
+  .about-img-main {
+    height: 320px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    gap: 2rem;
+  }
+
+  /* CART */
+  .cart-layout {
+    grid-template-columns: 1fr 300px;
+    gap: 1.5rem;
+  }
+
+  /* FOOTER */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* FEATURES STRIP — inline-style override for 4-col */
+  .features-grid[style*="grid-template-columns:repeat(4,1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* ABOUT STRIP — inline-style 2-col grid */
+  .section > .container > div[style*="grid-template-columns:1fr 1fr"] {
+    gap: 2.5rem;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   TABLET PORTRAIT  (≤ 768px)
+────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* ── NAVBAR ── */
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Mobile menu panels */
+  .nav-links.mobile-open {
+    display: flex;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--c1);
+    flex-direction: column;
+    padding: 1.5rem 1.5rem;
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .nav-actions.mobile-open {
+    display: flex;
+    position: fixed;
+    top: calc(70px + 220px);
+    left: 0;
+    right: 0;
+    background: var(--c1);
+    padding: 1rem 1.5rem 1.5rem;
+    gap: 1rem;
+    z-index: 998;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding-top: 70px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+    padding: 2.5rem 1rem;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .hero-stats {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-desc {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 3rem 1rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+    max-width: 100%;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  /* ── FEATURES STRIP ── */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+
+  /* ── PRODUCTS GRID ── */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* ── BLOG ── */
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    padding: 3rem 1rem;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 100%;
+  }
+
+  .newsletter-form input,
+  .newsletter-form button {
+    width: 100%;
+  }
+
+  /* ── ABOUT PAGE ── */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-img-main {
+    height: 250px;
+    font-size: 4rem;
+  }
+
+  .about-stat-grid {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin-top: 1.5rem;
+  }
+
+  /* ── CONTACT PAGE ── */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-info-card {
+    padding: 1.5rem;
+  }
+
+  .contact-form-card {
+    padding: 1.5rem;
+  }
+
+  /* ── CART PAGE ── */
+  .cart-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cart-item {
+    gap: 0.75rem;
+    padding: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cart-item-img {
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+  }
+
+  .order-summary {
+    position: static;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    padding: 5.5rem 1rem 2.5rem;
+  }
+
+  /* ── SEARCH BAR (shop) ── */
+  .search-bar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .search-input-wrap {
+    min-width: 100%;
+  }
+
+  select.filter-select {
+    width: 100%;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 3rem 1rem 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  /* ── MODAL ── */
+  .modal {
+    padding: 1.5rem;
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  /* ── TOAST ── */
+  .toast-container {
+    top: 80px;
+    right: 10px;
+    left: 10px;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+
+  /* ── ABOUT INLINE STRIP ── */
+  .section > .container > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+
+  /* ── CHECKOUT PROGRESS ── */
+  .co-progress {
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    justify-content: flex-start;
+  }
+
+  .co-step-line {
+    min-width: 24px;
+  }
+
+  /* ── ORDER CARDS ── */
+  .order-card-head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .order-card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* ── OTP INPUTS ── */
+  .otp-inputs {
+    gap: 0.5rem;
+  }
+
+  .otp-input {
+    width: 40px;
+    height: 46px;
+    font-size: 1.1rem;
+  }
+
+  /* ── QTY CONTROLS ── */
+  .qty-controls {
+    gap: 0.5rem;
+  }
+
+  /* ── HERO STATS ── */
+  .stat-num {
+    font-size: 1.4rem;
+  }
+
+  /* ── CAT PILLS (shop) ── */
+  #catPills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  /* ── ORDERS TOOLBAR ── */
+  .orders-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  /* ── CONTACT FORM - 2-col inline grid ── */
+  .contact-form-card div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 0;
+  }
+
+  /* ── ABOUT PAGE - 2x2 feature grid inside about content ── */
+  .about-grid .features-grid[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   MOBILE  (≤ 480px)
+────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+
+  /* ── NAVBAR ── */
+  .navbar {
+    height: 60px;
+    padding: 0 0.85rem;
+  }
+
+  .nav-logo .logo-text {
+    font-size: 1.1rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding-top: 60px;
+  }
+
+  .hero-grid {
+    padding: 2rem 0.85rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .hero-desc {
+    font-size: 0.88rem;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 11px 20px;
+    font-size: 0.88rem;
+  }
+
+  .hero-stats {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-num {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 2.5rem 0.85rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .category-card {
+    padding: 1rem 0.75rem;
+  }
+
+  .category-icon {
+    font-size: 1.8rem;
+  }
+
+  .category-name {
+    font-size: 0.78rem;
+  }
+
+  .category-count {
+    font-size: 0.68rem;
+  }
+
+  /* ── PRODUCTS GRID ── */
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .feature-card {
+    padding: 1.25rem;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-inner h2 {
+    font-size: 1.4rem;
+  }
+
+  .newsletter-inner p {
+    font-size: 0.85rem;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    padding: 5rem 0.85rem 2rem;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 2.5rem 0.85rem 1.5rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.8rem;
+  }
+
+  /* ── MODAL ── */
+  .modal {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .modal-logo h2 {
+    font-size: 1.3rem;
+  }
+
+  /* ── OTP INPUTS ── */
+  .otp-inputs {
+    gap: 0.4rem;
+  }
+
+  .otp-input {
+    width: 36px;
+    height: 42px;
+    font-size: 1rem;
+  }
+
+  /* ── CART ── */
+  .cart-item {
+    padding: 0.85rem;
+  }
+
+  .cart-item-img {
+    width: 56px;
+    height: 56px;
+    font-size: 1.75rem;
+  }
+
+  .cart-item-name {
+    font-size: 0.85rem;
+  }
+
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 0.85rem;
+  }
+
+  /* ── ORDER SUMMARY ── */
+  .order-summary {
+    padding: 1rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-info-card,
+  .contact-form-card {
+    padding: 1.25rem;
+  }
+
+  .contact-info-card h3 {
+    font-size: 1.2rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-img-main {
+    height: 200px;
+    font-size: 3rem;
+  }
+
+  /* ── BLOG ── */
+  .blog-img {
+    height: 140px;
+    font-size: 2.5rem;
+  }
+
+  .blog-body {
+    padding: 1rem;
+  }
+
+  .blog-title {
+    font-size: 0.95rem;
+  }
+
+  /* ── PRODUCT CARD ── */
+  .product-img-wrap {
+    height: 170px;
+  }
+
+  .product-body {
+    padding: 0.9rem;
+  }
+
+  .product-name {
+    font-size: 0.88rem;
+  }
+
+  .product-price {
+    font-size: 0.95rem;
+  }
+
+  .btn-add-cart {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+
+  /* ── SEARCH (shop) ── */
+  .search-input-wrap input {
+    font-size: 0.85rem;
+    padding: 10px 16px 10px 42px;
+  }
+
+  /* ── CHECKOUT PROGRESS ── */
+  .co-step span {
+    font-size: 0.62rem;
+  }
+
+  .co-step-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  .co-step-line {
+    min-width: 16px;
+  }
+
+  /* ── PAYMENT OPTIONS ── */
+  .pay-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .pay-option-left h4 {
+    font-size: 0.82rem;
+  }
+
+  .pay-option-left p {
+    font-size: 0.68rem;
+  }
+
+  /* ── AMOUNT PILL ── */
+  .co-amount-pill strong {
+    font-size: 1.1rem;
+  }
+
+  /* ── TOAST ── */
+  .toast-container {
+    top: 70px;
+    right: 8px;
+    left: 8px;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    padding: 3rem 1rem;
+  }
+
+  .empty-icon {
+    font-size: 3rem;
+  }
+
+  /* ── PROFILE PAGE ── */
+  .profile-main {
+    padding: 0 0.75rem;
+  }
+
+  .p-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.65rem;
+  }
+
+  /* ── ORDERS PAGE ── */
+  .orders-toolbar {
+    padding: 0.85rem;
+  }
+
+  .order-id-label {
+    font-size: 0.9rem;
+  }
+
+  .order-total-amt {
+    font-size: 1rem;
+  }
+
+  .timeline {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+
+  .tl-step {
+    min-width: 60px;
+  }
+
+  .tl-dot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   EXTRA SMALL MOBILE  (≤ 360px)
+────────────────────────────────────────────────────────────── */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .category-card {
+    padding: 0.85rem 0.6rem;
+  }
+
+  .otp-input {
+    width: 32px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  .otp-inputs {
+    gap: 0.3rem;
+  }
+
+  .nav-logo .logo-text {
+    font-size: 1rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 0.75rem;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   ADMIN PANEL — RESPONSIVE
+────────────────────────────────────────────────────────────── */
+
+/* Admin sidebar toggle for mobile */
+@media (max-width: 768px) {
+  /* Sidebar hidden by default on mobile (already set in admin.html inline CSS) */
+  .sidebar {
+    display: none !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+    height: 52px;
+  }
+
+  .topbar-title {
+    font-size: 15px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-bar .search-input,
+  .filter-bar select.filter-select {
+    width: 100%;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+
+  .modal {
+    padding: 20px 16px;
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .modal-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  thead th,
+  tbody td {
+    padding: 10px 10px;
+  }
+
+  .btn-sm {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .login-card {
+    padding: 24px 16px;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   CHECKOUT & CART PAGES — SPECIFIC IMPROVEMENTS
+────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Checkout review sections */
+  .review-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .review-item {
+    flex-wrap: wrap;
+  }
+
+  /* UPI apps */
+  .upi-apps {
+    flex-direction: column;
+  }
+
+  .upi-app-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   WISHLIST PAGE — RESPONSIVE
+────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .wishlist-grid,
+  [class*="wishlist"] .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .wishlist-grid,
+  [class*="wishlist"] .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   INLINE STYLE OVERRIDE — index.html "About Strip"
+   (uses inline style grid, so we must override with important)
+────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* The "About Strip" section on index.html uses inline style="display:grid;grid-template-columns:1fr 1fr" */
+  section[style*="background:linear-gradient"] .container > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+
+  /* The 2x2 stat grid inside About strip */
+  section[style*="background:linear-gradient"] .container > div > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* The 2x2 stat grid collapse to single col on very small screens */
+  section[style*="background:linear-gradient"] .container > div > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem;
+  }
+
+  /* Stat values inside About strip */
+  section[style*="background:linear-gradient"] [data-count] {
+    font-size: 1.8rem !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   PRINT MEDIA — remove decorative elements
+────────────────────────────────────────────────────────────── */
+@media print {
+  .navbar,
+  .hamburger,
+  .hero-particles,
+  .floating-badge-1,
+  .floating-badge-2,
+  .newsletter-section,
+  .chatbot-widget,
+  .toast-container,
+  .spinner-overlay,
+  .modal-overlay {
+    display: none !important;
+  }
+}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – MediVault Pharma</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* ── ORDER CARDS ── */
+    .orders-list { display:flex; flex-direction:column; gap:1.2rem; }
+
+    .order-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(1,42,74,0.08);
+      transition: var(--transition);
+      animation: fadeInUp 0.4s ease both;
+    }
+    .order-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .order-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .order-id-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--c3);
+      letter-spacing: 0.5px;
+    }
+    .order-date { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+    .order-addr { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+
+    .status-badge {
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .status-CONFIRMED  { background:rgba(70,143,175,0.12);  color:var(--c5); }
+    .status-PROCESSING { background:rgba(241,196,15,0.15);  color:#B7950B; }
+    .status-SHIPPED    { background:rgba(52,152,219,0.12);  color:#1A6FA8; }
+    .status-DELIVERED  { background:rgba(46,204,113,0.13);  color:#1E8449; }
+    .status-CANCELLED  { background:rgba(231,76,60,0.1);    color:#C0392B; }
+
+    .order-items-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed rgba(1,42,74,0.1);
+    }
+    .item-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--light-bg, #F0F4FA);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      color: var(--text-mid, #2D4A6E);
+    }
+
+    .order-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .order-total-amt {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--c3);
+    }
+    .order-total-lbl { font-size: 0.75rem; color: var(--text-light); margin-bottom: 2px; }
+
+    .pay-chip {
+      font-size: 0.75rem;
+      background: var(--light-bg, #F0F4FA);
+      padding: 4px 12px;
+      border-radius: 20px;
+      color: var(--text-mid, #2D4A6E);
+    }
+
+    .btn-view-detail {
+      background: none;
+      border: 2px solid var(--c7, #468FAF);
+      color: var(--c5, #2C7DA0);
+      padding: 7px 18px;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    .btn-view-detail:hover { background: var(--c7, #468FAF); color: white; }
+
+    /* ── EMPTY STATE ── */
+    .no-orders-box {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .no-orders-icon { font-size: 4.5rem; display: block; margin-bottom: 1rem; opacity: 0.55; }
+
+    /* ── ORDER DETAIL MODAL ── */
+    .detail-section {
+      border: 1.5px solid rgba(1,42,74,0.09);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .detail-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--c5, #2C7DA0);
+      margin-bottom: 10px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-mid, #2D4A6E);
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+    .detail-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(1,42,74,0.07);
+      font-size: 0.85rem;
+    }
+    .detail-item-row:last-child { border-bottom: none; }
+    .detail-item-row .iname { flex:1; font-weight:600; color:var(--c1); }
+    .detail-item-row .iqty  { color:var(--text-light); font-size:0.78rem; }
+    .detail-item-row .iprice{ font-weight:800; color:var(--c3); }
+
+    .total-breakdown {
+      background: linear-gradient(135deg, rgba(1,42,74,0.03), rgba(70,143,175,0.07));
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 1rem;
+      border: 1.5px solid rgba(70,143,175,0.15);
+    }
+    .trow {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--text-mid, #2D4A6E);
+      padding: 3px 0;
+    }
+    .trow.grand {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--c1);
+      border-top: 2px solid rgba(70,143,175,0.2);
+      margin-top: 8px;
+      padding-top: 10px;
+    }
+    .trow.grand span:last-child { color: var(--c3); font-size: 1.15rem; }
+
+    /* ── STATUS TIMELINE ── */
+    .timeline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      padding: 16px 0;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+    .tl-step { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:72px; }
+    .tl-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 700;
+      border: 2px solid #E2EAF0;
+      background: white;
+      color: #B0C4D0;
+      transition: all 0.3s;
+    }
+    .tl-dot.done { background: linear-gradient(135deg,var(--c4),var(--c7)); border-color:transparent; color:white; box-shadow:0 4px 12px rgba(1,79,134,0.3); }
+    .tl-dot.current { background: linear-gradient(135deg,var(--c3),var(--c5)); border-color:transparent; color:white; box-shadow:0 4px 14px rgba(1,79,134,0.4); }
+    .tl-label { font-size:0.68rem; color:var(--text-light); font-weight:600; text-align:center; }
+    .tl-label.done, .tl-label.current { color:var(--c4); }
+    .tl-line { width:32px; height:2px; background:#E2EAF0; margin:0 2px; margin-bottom:20px; flex-shrink:0; }
+    .tl-line.done { background: var(--c7); }
+
+    /* ── FILTER BAR ── */
+    .orders-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(1,42,74,0.07);
+    }
+    .orders-count { font-size: 1rem; font-weight: 800; color: var(--c1); }
+    .orders-count span { font-weight: 400; color: var(--text-light); font-size:0.85rem; margin-left:6px; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR (matches your existing style) -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">💊</div>
+    <div class="logo-text">Medi<span>Vault</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions">
+    <a href="cart.html" class="nav-cart" id="cartIcon">🛒
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </a>
+    <div id="authArea"></div>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>My Orders 📦</h1>
+  <p>Track all your MediVault orders</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> › My Orders</div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- TOOLBAR -->
+    <div class="orders-toolbar">
+      <div class="orders-count" id="ordersCount">
+        All Orders <span id="ordersCountNum"></span>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+        <select class="filter-select" id="statusFilter" onchange="filterOrders(this.value)"
+          style="font-size:0.85rem;padding:8px 14px;border-radius:25px;">
+          <option value="all">All Orders</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="PROCESSING">Processing</option>
+          <option value="SHIPPED">Shipped</option>
+          <option value="DELIVERED">Delivered</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+        <button onclick="clearOrderHistory()"
+          style="background:none;border:1.5px solid #E2EAF0;color:var(--text-light);padding:8px 16px;
+                 border-radius:25px;cursor:pointer;font-size:0.8rem;font-family:inherit;transition:var(--transition);"
+          onmouseover="this.style.borderColor='var(--c7)';this.style.color='var(--c5)'"
+          onmouseout="this.style.borderColor='#E2EAF0';this.style.color='var(--text-light)'">
+          🗑 Clear History
+        </button>
+      </div>
+    </div>
+
+    <!-- ORDERS LIST -->
+    <div id="ordersContainer">
+      <div style="text-align:center;padding:3rem;color:var(--text-light);">Loading orders...</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal-overlay" id="orderDetailModal">
+  <div class="modal" style="max-width:580px;width:100%;max-height:90vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeModal('orderDetailModal')">✕</button>
+    <div id="orderDetailContent"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL (for non-logged-in users) -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-logo"><h2>Login Required 🔒</h2><p>Sign in to view your orders</p></div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <div class="input-group"><span class="input-icon">📧</span>
+        <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com"></div>
+        <span class="field-error" id="loginEmailError"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-group" style="position:relative;"><span class="input-icon">🔒</span>
+        <input type="password" id="loginPassword" class="form-input">
+        <button type="button" class="input-toggle" onclick="togglePassword('loginPassword')">👁</button></div>
+        <span class="field-error" id="loginPasswordError"></span>
+      </div>
+      <button type="submit" class="btn-full">Sign In →</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/main.js"></script>
+<script>
+/* ============================================================
+   ORDERS PAGE — Complete working script
+   ============================================================ */
+
+const STATUS_ORDER = ['CONFIRMED','PROCESSING','SHIPPED','DELIVERED'];
+
+let _allOrders = [];
+let _currentFilter = 'all';
+
+/* ── LOAD ── */
+function loadOrders() {
+  try {
+    _allOrders = JSON.parse(localStorage.getItem('mv_orders') || '[]');
+  } catch(e) {
+    _allOrders = [];
+  }
+
+  // Sort newest first
+  _allOrders.sort((a, b) => new Date(b.placedAt || 0) - new Date(a.placedAt || 0));
+
+  renderOrders(_allOrders);
+}
+
+/* ── FILTER ── */
+function filterOrders(status) {
+  _currentFilter = status;
+  const filtered = status === 'all'
+    ? _allOrders
+    : _allOrders.filter(o => (o.status || 'CONFIRMED').toUpperCase() === status);
+  renderOrders(filtered);
+}
+
+/* ── RENDER LIST ── */
+function renderOrders(orders) {
+  const container = document.getElementById('ordersContainer');
+  const countEl   = document.getElementById('ordersCountNum');
+  if (!container) return;
+
+  if (countEl) countEl.textContent = `(${orders.length})`;
+
+  // Update heading
+  const heading = document.getElementById('ordersCount');
+  if (heading) {
+    const label = _currentFilter === 'all' ? 'All Orders' : _currentFilter.charAt(0) + _currentFilter.slice(1).toLowerCase() + ' Orders';
+    heading.innerHTML = `${label} <span>(${orders.length})</span>`;
+  }
+
+  if (!orders.length) {
+    container.innerHTML = `
+      <div class="no-orders-box">
+        <span class="no-orders-icon">${_currentFilter === 'all' ? '📦' : '🔍'}</span>
+        <h3 style="font-size:1.25rem;color:var(--c2);margin-bottom:0.5rem;">
+          ${_currentFilter === 'all' ? "No orders yet" : "No " + _currentFilter.toLowerCase() + " orders"}
+        </h3>
+        <p style="color:var(--text-light);margin-bottom:1.5rem;">
+          ${_currentFilter === 'all' ? "Once you place an order it will appear here." : "Try selecting a different status filter."}
+        </p>
+        ${_currentFilter === 'all' ? `<a href="shop.html" class="btn-primary" style="display:inline-flex;gap:8px;">🛒 Shop Now</a>` : ''}
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="orders-list">${orders.map((o, i) => buildCard(o, i)).join('')}</div>`;
+}
+
+/* ── BUILD CARD ── */
+function buildCard(order, idx) {
+  const orderId  = order.orderId  || order.id   || ('MV' + idx);
+  const status   = (order.status  || 'CONFIRMED').toUpperCase();
+  const delivery = order.delivery || {};
+  const payment  = order.payment  || {};
+  const pricing  = order.pricing  || {};
+
+  // Items — handle both array and inline format
+  const items = order.items || [];
+
+  // Date
+  const date = order.placedAt
+    ? new Date(order.placedAt).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'})
+    : 'N/A';
+
+  // Address line
+  const addrParts = [delivery.city, delivery.state, delivery.pincode ? '– ' + delivery.pincode : ''].filter(Boolean);
+  const addrLine  = addrParts.join(', ');
+
+  // Item chips (max 3 shown)
+  const chipItems = items.length > 0 ? items : (order.cartSnapshot || []);
+  const chips = chipItems.slice(0, 3).map(i =>
+    `<div class="item-chip">💊 ${i.productName || i.name || 'Medicine'} <b>×${i.qty}</b></div>`
+  ).join('') + (chipItems.length > 3 ? `<div class="item-chip">+${chipItems.length - 3} more</div>` : '');
+
+  // Payment label
+  const payLabels = { upi: `⚡ UPI${payment.upiApp ? ' – '+payment.upiApp.toUpperCase() : ''}`, cod: '💵 Cash on Delivery', netbanking: `🏦 Net Banking` };
+  const payLabel  = payLabels[payment.method] || (payment.method ? payment.method.toUpperCase() : '💵 COD');
+
+  // Grand total
+  const grand = pricing.grandTotal || pricing.grand || 0;
+
+  return `
+    <div class="order-card" style="animation-delay:${idx * 0.07}s">
+      <div class="order-card-head">
+        <div>
+          <div class="order-id-label">#${orderId}</div>
+          <div class="order-date">🕐 ${date}</div>
+          ${addrLine ? `<div class="order-addr">📍 ${addrLine}</div>` : ''}
+        </div>
+        <span class="status-badge status-${status}">${status.charAt(0) + status.slice(1).toLowerCase()}</span>
+      </div>
+
+      ${chips ? `<div class="order-items-row">${chips}</div>` : ''}
+
+      <div class="order-card-foot">
+        <div>
+          <div class="order-total-lbl">Grand Total</div>
+          <div class="order-total-amt">₹${grand.toFixed ? grand.toFixed(2) : grand}</div>
+        </div>
+        <span class="pay-chip">${payLabel}</span>
+        <button class="btn-view-detail" onclick="viewDetail('${orderId}')">
+          View Details →
+        </button>
+      </div>
+    </div>`;
+}
+
+/* ── ORDER DETAIL MODAL ── */
+function viewDetail(orderId) {
+  const order = _allOrders.find(o => (o.orderId || o.id) === orderId || (o.orderId || o.id) == orderId);
+  if (!order) { showToast('Order not found', 'error'); return; }
+
+  const delivery = order.delivery || {};
+  const payment  = order.payment  || {};
+  const pricing  = order.pricing  || {};
+  const items    = order.items    || order.cartSnapshot || [];
+  const status   = (order.status  || 'CONFIRMED').toUpperCase();
+  const date     = order.placedAt
+    ? new Date(order.placedAt).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'})
+    : 'N/A';
+
+  const payLabels = {
+    upi:        `⚡ UPI${payment.upiApp ? ' – ' + payment.upiApp.toUpperCase() : ''}${payment.upiId ? ' (' + payment.upiId + ')' : ''}`,
+    cod:        '💵 Cash on Delivery',
+    netbanking: `🏦 Net Banking${payment.bank ? ' – ' + payment.bank : ''}`
+  };
+  const payLabel = payLabels[payment.method] || (payment.method || 'COD');
+
+  // Items rows
+  const itemsHtml = items.length
+    ? items.map(i => {
+        const name  = i.productName || i.name || 'Medicine';
+        const qty   = i.qty  || 1;
+        const unit  = i.unitPrice  || i.price  || 0;
+        const total = i.totalPrice || (unit * qty) || 0;
+        return `<div class="detail-item-row">
+          <span>💊</span>
+          <span class="iname">${name}</span>
+          <span class="iqty">× ${qty}</span>
+          <span class="iprice">₹${typeof total === 'number' ? total.toFixed(2) : total}</span>
+        </div>`;
+      }).join('')
+    : `<p style="color:var(--text-light);font-size:0.82rem;padding:6px 0;">Item details not available</p>`;
+
+  const grand    = pricing.grandTotal || pricing.grand || 0;
+  const shipping = pricing.shipping;
+
+  document.getElementById('orderDetailContent').innerHTML = `
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="font-size:2rem;margin-bottom:8px;">📦</div>
+      <h2 style="font-size:1.4rem;font-weight:800;color:var(--c1);">Order #${order.orderId || order.id}</h2>
+      <p style="color:var(--text-light);font-size:0.82rem;">Placed on ${date}</p>
+      <span class="status-badge status-${status}" style="margin-top:8px;display:inline-block;">
+        ${status.charAt(0) + status.slice(1).toLowerCase()}
+      </span>
+    </div>
+
+    ${buildTimeline(status)}
+
+    <div class="detail-section">
+      <div class="detail-section-title">🚚 Delivery Details</div>
+      ${delivery.name    ? `<div class="detail-row"><b>👤</b> <strong>${delivery.name}</strong></div>` : ''}
+      ${delivery.phone   ? `<div class="detail-row"><b>📱</b> ${delivery.phone}</div>` : ''}
+      ${delivery.address ? `<div class="detail-row"><b>📍</b> ${delivery.address}${delivery.city ? ', ' + delivery.city : ''}${delivery.state ? ', ' + delivery.state : ''}${delivery.pincode ? ' – ' + delivery.pincode : ''}</div>` : ''}
+      ${order.estimatedDelivery ? `<div class="detail-row"><b>📅</b> Est. Delivery: <strong>${order.estimatedDelivery}</strong></div>` : ''}
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">💳 Payment</div>
+      <div class="detail-row">${payLabel}</div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">🛍️ Items (${items.reduce((s,i)=>s+(i.qty||1),0) || items.length})</div>
+      ${itemsHtml}
+    </div>
+
+    <div class="total-breakdown">
+      ${pricing.subtotal  != null ? `<div class="trow"><span>Subtotal</span><span>₹${Number(pricing.subtotal).toFixed(2)}</span></div>` : ''}
+      ${pricing.shipping  != null ? `<div class="trow"><span>Shipping</span><span>${pricing.shipping === 0 ? '🎉 FREE' : '₹' + Number(pricing.shipping).toFixed(2)}</span></div>` : ''}
+      ${pricing.gst       != null ? `<div class="trow"><span>GST (18%)</span><span>₹${Number(pricing.gst).toFixed(2)}</span></div>` : ''}
+      ${pricing.codFee > 0        ? `<div class="trow"><span>COD Fee</span><span>₹${Number(pricing.codFee).toFixed(2)}</span></div>` : ''}
+      <div class="trow grand"><span>Grand Total</span><span>₹${Number(grand).toFixed(2)}</span></div>
+    </div>
+
+    <button onclick="closeModal('orderDetailModal')" class="btn-full" style="background:var(--gradient);">Close</button>`;
+
+  openModal('orderDetailModal');
+}
+
+/* ── STATUS TIMELINE ── */
+function buildTimeline(currentStatus) {
+  if (currentStatus === 'CANCELLED') {
+    return `<div style="text-align:center;padding:12px;background:rgba(231,76,60,0.08);border-radius:10px;color:#C0392B;font-weight:700;margin-bottom:1rem;">❌ Order Cancelled</div>`;
+  }
+  const steps = [
+    { label: 'Confirmed', icon: '✅' },
+    { label: 'Processing', icon: '⚙️' },
+    { label: 'Shipped', icon: '🚚' },
+    { label: 'Delivered', icon: '🏠' },
+  ];
+  const cur = STATUS_ORDER.indexOf(currentStatus);
+
+  return `<div class="timeline">` +
+    steps.map((s, i) => {
+      const cls = i < cur ? 'done' : i === cur ? 'current' : '';
+      return `
+        <div style="display:flex;align-items:center;gap:0;">
+          <div class="tl-step">
+            <div class="tl-dot ${cls}">${cls ? s.icon : i + 1}</div>
+            <div class="tl-label ${cls}">${s.label}</div>
+          </div>
+          ${i < steps.length - 1 ? `<div class="tl-line ${i < cur ? 'done' : ''}"></div>` : ''}
+        </div>`;
+    }).join('') +
+  `</div>`;
+}
+
+/* ── CLEAR HISTORY ── */
+function clearOrderHistory() {
+  if (!confirm('Clear all order history from this device? This cannot be undone.')) return;
+  localStorage.removeItem('mv_orders');
+  _allOrders = [];
+  renderOrders([]);
+  showToast('Order history cleared', 'info');
+}
+
+/* ── INIT — runs after main.js sets up currentUser ── */
+document.addEventListener('DOMContentLoaded', function() {
+  // Give main.js time to set currentUser, then load
+  setTimeout(function() {
+    if (!currentUser) {
+      document.getElementById('ordersContainer').innerHTML = `
+        <div class="no-orders-box">
+          <span class="no-orders-icon">🔒</span>
+          <h3 style="font-size:1.25rem;color:var(--c2);margin-bottom:0.5rem;">Login to view your orders</h3>
+          <p style="color:var(--text-light);margin-bottom:1.5rem;">You need to be logged in to see your order history.</p>
+          <button class="btn-primary" onclick="openModal('loginModal')" style="display:inline-flex;gap:8px;">
+            Login Now
+          </button>
+        </div>`;
+      return;
+    }
+    loadOrders();
+  }, 50);
+});
+</script>
+</body>
+</html>

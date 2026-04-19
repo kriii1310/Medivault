@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist – MediVault Pharma</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .product-img-wrap {
+      position: relative;
+      height: 200px;
+      background: linear-gradient(135deg, var(--light-bg), #E8F4FD);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-real-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-real-img { transform: scale(1.08); }
+    .img-skeleton {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, #f0f4f8 25%, #e2e8f0 50%, #f0f4f8 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">💊</div>
+    <div class="logo-text">Medi<span>Vault</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions">
+    <a href="wishlist.html" class="nav-cart" style="margin-right:0.25rem;">
+      ❤️ <span class="cart-badge" id="wishlistBadge" style="display:none">0</span>
+    </a>
+    <a href="cart.html" class="nav-cart" id="cartIcon">
+      🛒 <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </a>
+    <div id="authArea"></div>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1>My Wishlist ❤️</h1>
+  <p>Your saved products</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> › Wishlist</div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div id="wishlistEmpty" style="display:none;text-align:center;padding:5rem 2rem;">
+      <div style="font-size:4rem;margin-bottom:1rem;">🤍</div>
+      <h2 style="color:var(--c1);font-family:'Playfair Display',serif;margin-bottom:0.75rem;">Your wishlist is empty</h2>
+      <p style="color:var(--text-light);margin-bottom:2rem;">Tap the ❤️ on any product to save it here.</p>
+      <a href="shop.html" class="btn-primary">Browse Products →</a>
+    </div>
+
+    <div class="products-grid" id="wishlistGrid"></div>
+
+    <div id="wishlistActions" style="display:none;text-align:center;margin-top:2.5rem;">
+      <button onclick="clearWishlist()"
+        style="background:none;border:1px solid #ddd;padding:0.6rem 1.5rem;
+               border-radius:8px;cursor:pointer;color:var(--text-mid);
+               font-family:'DM Sans',sans-serif;margin-right:1rem;">
+        🗑 Clear Wishlist
+      </button>
+      <a href="shop.html" class="btn-primary">Continue Shopping →</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer" style="padding:2rem;">
+  <div style="text-align:center;color:rgba(255,255,255,0.4);font-size:0.8rem;">
+    © 2024 MediVault Pharma |
+    <a href="index.html" style="color:var(--c9)">Back to Home</a>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/main.js"></script>
+<script>
+
+function loadWishlist() {
+  // ✅ FIXED: reads from 'mv_wishlist' — same key main.js writes to
+  const wishlist = JSON.parse(localStorage.getItem('mv_wishlist') || '[]');
+
+  const grid    = document.getElementById('wishlistGrid');
+  const empty   = document.getElementById('wishlistEmpty');
+  const actions = document.getElementById('wishlistActions');
+  const badge   = document.getElementById('wishlistBadge');
+
+  // Update badge
+  if (badge) {
+    badge.textContent    = wishlist.length;
+    badge.style.display  = wishlist.length > 0 ? 'flex' : 'none';
+  }
+
+  // Empty state
+  if (wishlist.length === 0) {
+    empty.style.display   = 'block';
+    grid.style.display    = 'none';
+    actions.style.display = 'none';
+    return;
+  }
+
+  empty.style.display   = 'none';
+  grid.style.display    = 'grid';
+  actions.style.display = 'block';
+
+  grid.innerHTML = wishlist.map(p => {
+    const safeName = (p.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const emoji    = p.emoji || '💊';
+    const imgId    = 'skel-' + p.id;
+
+    return `
+      <div class="product-card" id="wcard-${p.id}">
+        <div class="product-img-wrap">
+
+          ${p.imageUrl ? `
+            <div class="img-skeleton" id="${imgId}"></div>
+            <img
+              class="product-real-img"
+              src="${p.imageUrl}"
+              alt="${safeName}"
+              loading="lazy"
+              onload="(function(){ var s=document.getElementById('${imgId}'); if(s) s.remove(); })()"
+              onerror="(function(el){
+                el.style.display='none';
+                var s=document.getElementById('${imgId}'); if(s) s.remove();
+                var sp=document.createElement('span');
+                sp.className='product-emoji'; sp.textContent='${emoji}';
+                el.closest('.product-img-wrap').appendChild(sp);
+              })(this)"
+            />`
+          : `<span class="product-emoji">${emoji}</span>`}
+
+          ${p.badge ? `<span class="product-badge ${p.badge==='Sale'?'sale':''}">${p.badge}</span>` : ''}
+
+          <button class="product-wishlist"
+            onclick="removeFromWishlist(${p.id})"
+            title="Remove from wishlist">❤️</button>
+        </div>
+
+        <div class="product-body">
+          <div class="product-category">${p.category || ''}</div>
+          <h3 class="product-name">${p.name || ''}</h3>
+          <p class="product-desc">${p.desc || ''}</p>
+          <div class="product-footer">
+            <div class="product-price">
+              ₹${p.price}
+              ${p.oldPrice ? `<span class="old-price">₹${p.oldPrice}</span>` : ''}
+            </div>
+            <button class="btn-add-cart"
+              onclick="addToCartFromWishlist(${p.id})">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// Add to cart directly from wishlist
+function addToCartFromWishlist(id) {
+  const wishlist = JSON.parse(localStorage.getItem('mv_wishlist') || '[]');
+  const product  = wishlist.find(p => p.id === id);
+  if (!product) return;
+  addToCart({
+    id:       product.id,
+    name:     product.name,
+    price:    product.price,
+    emoji:    product.emoji || '💊',
+    imageUrl: product.imageUrl || null,
+    category: product.category
+  });
+}
+
+// Remove single item
+function removeFromWishlist(id) {
+  let wishlist = JSON.parse(localStorage.getItem('mv_wishlist') || '[]');
+  wishlist = wishlist.filter(p => p.id !== id);
+  localStorage.setItem('mv_wishlist', JSON.stringify(wishlist));
+  showToast('Removed from wishlist', 'info');
+  loadWishlist();
+}
+
+// Clear all
+function clearWishlist() {
+  localStorage.removeItem('mv_wishlist');
+  showToast('Wishlist cleared', 'info');
+  loadWishlist();
+}
+
+// ── INIT ──
+loadWishlist();
+</script>
+</body>
+</html>

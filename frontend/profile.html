@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile – MediVault Pharma</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* ── PROFILE-SPECIFIC STYLES ── */
+
+    .profile-hero {
+      background: var(--gradient, linear-gradient(135deg,#012A4A,#01497C));
+      padding: 2.5rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 70% 50%, rgba(70,143,175,0.25) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .profile-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    .profile-hero p { color: rgba(255,255,255,0.65); font-size: 0.92rem; }
+
+    /* ── MAIN CONTAINER ── */
+    .profile-main {
+      max-width: 580px;
+      margin: -2.8rem auto 3rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    /* ── CARD ── */
+    .pcard {
+      background: var(--white, #fff);
+      border-radius: 16px;
+      border: 1px solid rgba(1,42,74,0.09);
+      box-shadow: 0 4px 24px rgba(1,42,74,0.09);
+      overflow: hidden;
+    }
+
+    /* ── AVATAR SECTION ── */
+    .p-avatar-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(1,42,74,0.08);
+      background: linear-gradient(to bottom, rgba(1,79,134,0.03), transparent);
+    }
+    .p-avatar {
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: var(--gradient, linear-gradient(135deg,#012A4A,#01497C));
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(1,79,134,0.35);
+      font-family: 'Playfair Display', 'DM Sans', serif;
+      border: 3px solid rgba(255,255,255,0.9);
+    }
+    .p-avatar-dot {
+      position: absolute; bottom: 4px; right: 4px;
+      width: 18px; height: 18px;
+      background: var(--success, #27AE60);
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+    }
+    .p-name  { font-size: 1.2rem; font-weight: 800; color: var(--c1,#012A4A); }
+    .p-email { font-size: 0.82rem; color: var(--text-light,#6B8FA8); margin-top: 3px; }
+    .p-role-badge {
+      margin-top: 0.6rem;
+      background: rgba(1,79,134,0.09);
+      color: var(--c4,#014F86);
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── QUICK LINKS ── */
+    .p-quick-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      color: var(--text, #2D4A6E);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(1,42,74,0.07);
+      transition: background 0.15s;
+      cursor: pointer;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+    .p-quick-link:last-child { border-bottom: none; }
+    .p-quick-link:hover { background: rgba(1,42,74,0.03); }
+    .p-ql-left { display: flex; align-items: center; gap: 0.75rem; }
+    .p-ql-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .ql-blue  { background: rgba(1,79,134,0.1); }
+    .ql-green { background: rgba(39,174,96,0.1); }
+    .ql-red   { background: rgba(192,57,43,0.1); }
+    .p-quick-link.danger { color: var(--error, #C0392B); }
+    .p-ql-arrow { color: var(--text-light, #6B8FA8); font-size: 1.1rem; }
+
+    /* ── SECTION TITLE ── */
+    .p-section-title {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid rgba(1,42,74,0.08);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--c1, #012A4A);
+      display: flex; align-items: center; gap: 0.5rem;
+      background: rgba(1,42,74,0.02);
+    }
+
+    /* ── FORM ── */
+    .p-form-body {
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .p-form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .p-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-light, #6B8FA8);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .p-input-wrap { position: relative; }
+    .p-input-icon {
+      position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);
+      font-size: 0.9rem; color: var(--text-light,#6B8FA8);
+      pointer-events: none;
+    }
+    .p-input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.4rem;
+      border: 1.5px solid rgba(1,42,74,0.15);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--c1, #012A4A);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .p-input:focus {
+      border-color: var(--c5, #2C7DA0);
+      box-shadow: 0 0 0 3px rgba(44,125,160,0.12);
+    }
+    .p-input:disabled {
+      background: rgba(1,42,74,0.03);
+      color: var(--text-light,#6B8FA8);
+      cursor: not-allowed;
+    }
+    .p-verified {
+      position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
+      background: rgba(39,174,96,0.12);
+      color: #1E8449;
+      font-size: 0.68rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 20px;
+    }
+
+    /* ── PASSWORD STRENGTH ── */
+    .strength-bar {
+      height: 4px; border-radius: 4px;
+      background: rgba(1,42,74,0.1);
+      margin-top: 6px; overflow: hidden;
+    }
+    .strength-fill { height: 100%; border-radius: 4px; width: 0%; transition: width 0.3s, background 0.3s; }
+    .strength-label { font-size: 0.73rem; margin-top: 3px; font-weight: 700; }
+
+    /* ── FORM FOOTER ── */
+    .p-form-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(1,42,74,0.08);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      background: rgba(1,42,74,0.02);
+    }
+    .p-btn {
+      padding: 0.65rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .p-btn-primary {
+      background: var(--gradient, linear-gradient(135deg,#012A4A,#01497C));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(1,79,134,0.3);
+    }
+    .p-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(1,79,134,0.4); }
+    .p-btn-outline {
+      background: transparent;
+      color: var(--c4,#014F86);
+      border: 1.5px solid rgba(1,42,74,0.2);
+    }
+    .p-btn-outline:hover { border-color: var(--c5,#2C7DA0); background: rgba(1,42,74,0.03); }
+
+    /* ── TOAST (standalone — doesn't depend on main.css toast) ── */
+    .p-toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--c1, #012A4A);
+      color: #fff;
+      padding: 0.9rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      z-index: 9999;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      max-width: 300px;
+    }
+    .p-toast.show { transform: translateY(0); opacity: 1; }
+    .p-toast.success { border-left: 4px solid #27AE60; }
+    .p-toast.error   { border-left: 4px solid #C0392B; }
+    .p-toast.info    { border-left: 4px solid var(--c7,#468FAF); }
+
+    @media (max-width: 600px) {
+      .profile-main { padding: 0 0.75rem; }
+      .p-form-body, .p-form-footer, .p-section-title, .p-avatar-section { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR  — uses your exact existing navbar markup
+═══════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">💊</div>
+    <div class="logo-text">Medi<span>Vault</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions">
+    <a href="cart.html" class="nav-cart" id="cartIcon">🛒
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </a>
+    <div id="authArea"></div>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO BANNER
+═══════════════════════════════════════════════ -->
+<div class="profile-hero">
+  <div class="breadcrumb" style="color:rgba(255,255,255,0.5);font-size:0.82rem;margin-bottom:0.75rem;">
+    <a href="index.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Home</a>
+    <span style="margin:0 6px;">›</span>
+    <span style="color:rgba(255,255,255,0.85);">My Profile</span>
+  </div>
+  <h1>My Profile 👤</h1>
+  <p>Manage your account details</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════ -->
+<div class="profile-main">
+
+  <!-- ── CARD 1: Avatar + Quick Links ── -->
+  <div class="pcard">
+    <div class="p-avatar-section">
+      <div class="p-avatar">
+        <span id="avatarInitials">?</span>
+        <div class="p-avatar-dot"></div>
+      </div>
+      <div class="p-name"  id="profileName">Loading...</div>
+      <div class="p-email" id="profileEmail">—</div>
+      <div class="p-role-badge" id="profileRole">USER</div>
+    </div>
+
+    <a href="orders.html" class="p-quick-link">
+      <div class="p-ql-left">
+        <div class="p-ql-icon ql-blue">📦</div>
+        My Orders
+      </div>
+      <span class="p-ql-arrow">›</span>
+    </a>
+
+    <a href="cart.html" class="p-quick-link">
+      <div class="p-ql-left">
+        <div class="p-ql-icon ql-green">🛒</div>
+        My Cart
+      </div>
+      <span class="p-ql-arrow">›</span>
+    </a>
+
+    <button class="p-quick-link danger" onclick="doLogout()">
+      <div class="p-ql-left">
+        <div class="p-ql-icon ql-red">🚪</div>
+        Logout
+      </div>
+      <span class="p-ql-arrow">›</span>
+    </button>
+  </div>
+
+  <!-- ── CARD 2: Personal Information ── -->
+  <div class="pcard">
+    <div class="p-section-title">👤 Personal Information</div>
+    <div class="p-form-body">
+      <div class="p-form-group">
+        <label class="p-label">Full Name</label>
+        <div class="p-input-wrap">
+          <span class="p-input-icon">👤</span>
+          <input type="text" id="fieldName" class="p-input" placeholder="Your full name">
+        </div>
+      </div>
+      <div class="p-form-group">
+        <label class="p-label">Email Address</label>
+        <div class="p-input-wrap">
+          <span class="p-input-icon">✉️</span>
+          <input type="email" id="fieldEmail" class="p-input" disabled style="padding-right:5.5rem;">
+          <span class="p-verified">✓ Verified</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-form-footer">
+      <button class="p-btn p-btn-outline" onclick="resetName()">↩ Reset</button>
+      <button class="p-btn p-btn-primary" onclick="saveName()">💾 Save Changes</button>
+    </div>
+  </div>
+
+  <!-- ── CARD 3: Change Password ── -->
+  <div class="pcard">
+    <div class="p-section-title">🔒 Change Password</div>
+    <div class="p-form-body">
+      <div class="p-form-group">
+        <label class="p-label">Current Password</label>
+        <div class="p-input-wrap">
+          <span class="p-input-icon">🔑</span>
+          <input type="password" id="currentPassword" class="p-input" placeholder="Enter current password">
+        </div>
+      </div>
+      <div class="p-form-group">
+        <label class="p-label">New Password</label>
+        <div class="p-input-wrap">
+          <span class="p-input-icon">🔒</span>
+          <input type="password" id="newPassword" class="p-input" placeholder="Min 8 characters" oninput="checkStrength(this.value)">
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label" id="strengthLabel"></div>
+      </div>
+      <div class="p-form-group">
+        <label class="p-label">Confirm New Password</label>
+        <div class="p-input-wrap">
+          <span class="p-input-icon">✅</span>
+          <input type="password" id="confirmPassword" class="p-input" placeholder="Repeat new password">
+        </div>
+      </div>
+    </div>
+    <div class="p-form-footer">
+      <button class="p-btn p-btn-outline" onclick="clearPwdForm()">✕ Clear</button>
+      <button class="p-btn p-btn-primary" onclick="changePassword()">🔒 Update Password</button>
+    </div>
+  </div>
+
+</div><!-- end .profile-main -->
+
+<!-- STANDALONE TOAST (doesn't rely on main.js toast) -->
+<div class="p-toast" id="pToast"></div>
+
+<!-- main.js MUST come first — it sets up currentUser, cart badge, navbar -->
+<script src="js/main.js"></script>
+
+<script>
+/* ============================================================
+   PROFILE PAGE SCRIPT
+   Reads from  localStorage keys:  mv_user  and  mv_token
+   (same keys used by your main.js)
+============================================================ */
+
+const PROFILE_API = 'http://localhost:8080/api';
+
+/* ── Toast (standalone so it works even if main.js toast not present) ── */
+function pToast(msg, type = 'success') {
+  const t = document.getElementById('pToast');
+  if (!t) return;
+  const icons = { success:'✅', error:'❌', info:'ℹ️' };
+  t.textContent = (icons[type] || '') + ' ' + msg;
+  t.className = 'p-toast ' + type + ' show';
+  setTimeout(() => { t.className = 'p-toast'; }, 3500);
+}
+
+/* ── Read the EXACT keys main.js uses ── */
+function getMvUser() {
+  try { return JSON.parse(localStorage.getItem('mv_user') || 'null'); } catch(e) { return null; }
+}
+function getMvToken() {
+  return localStorage.getItem('mv_token') || null;
+}
+function saveMvUser(user) {
+  localStorage.setItem('mv_user', JSON.stringify(user));
+  // Also update the in-memory variable main.js uses
+  if (typeof currentUser !== 'undefined') { currentUser = user; }
+}
+
+/* ── Initials helper ── */
+function getInitials(name) {
+  if (!name || !name.trim()) return '?';
+  return name.trim().split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2);
+}
+
+/* ── Fill the UI with user data ── */
+function fillProfile(name, email, role) {
+  const initials = getInitials(name) || (email ? email[0].toUpperCase() : '?');
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+
+  set('avatarInitials', initials);
+  set('profileName',    name  || '—');
+  set('profileEmail',   email || '—');
+  set('profileRole',    role  || 'USER');
+  setVal('fieldName',  name);
+  setVal('fieldEmail', email);
+
+  // Store original for reset button
+  const nameInput = document.getElementById('fieldName');
+  if (nameInput) nameInput.dataset.original = name || '';
+}
+
+/* ── MAIN INIT — runs after main.js ── */
+function initProfile() {
+  const user  = getMvUser();
+  const token = getMvToken();
+
+  if (user) {
+    // ✅ User found — fill page immediately
+    fillProfile(user.name || '', user.email || '', user.role || 'USER');
+    return;
+  }
+
+  if (token) {
+    // Token exists but user object not in storage — try fetching from API
+    fetchProfileFromAPI(token);
+    return;
+  }
+
+  // ✅ NOT logged in — show login modal or redirect
+  // We do NOT redirect — we show the login modal so user can login and stay on the page
+  pToast('Please login to view your profile', 'info');
+  setTimeout(() => {
+    // Try to open login modal if it exists on the page (from main.js)
+    if (typeof openModal === 'function') {
+      openModal('loginModal');
+    } else {
+      window.location.href = 'index.html';
+    }
+  }, 1200);
+}
+
+async function fetchProfileFromAPI(token) {
+  try {
+    const res = await fetch(`${PROFILE_API}/user/profile`, {
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    if (res.ok) {
+      const u = await res.json();
+      const user = { name: u.name || '', email: u.email || '', role: u.role || 'USER' };
+      saveMvUser(user);
+      fillProfile(user.name, user.email, user.role);
+    } else {
+      fillProfile('', '', 'USER');
+    }
+  } catch(e) {
+    fillProfile('', '', 'USER');
+  }
+}
+
+/* ── Save name ── */
+async function saveName() {
+  const nameInput = document.getElementById('fieldName');
+  const name = nameInput ? nameInput.value.trim() : '';
+  if (!name) { pToast('Name cannot be empty', 'error'); return; }
+
+  const token = getMvToken();
+
+  // Try API (ignore failure — always save locally)
+  try {
+    await fetch(`${PROFILE_API}/user/profile`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...(token ? {'Authorization':'Bearer '+token} : {}) },
+      body: JSON.stringify({ name })
+    });
+  } catch(e) { /* offline — save locally only */ }
+
+  // Always update localStorage so changes persist
+  const user = getMvUser() || {};
+  user.name = name;
+  saveMvUser(user);
+
+  // Update UI
+  document.getElementById('profileName').textContent  = name;
+  document.getElementById('avatarInitials').textContent = getInitials(name);
+  if (nameInput) nameInput.dataset.original = name;
+
+  pToast('Name updated successfully!');
+}
+
+function resetName() {
+  const el = document.getElementById('fieldName');
+  if (el) el.value = el.dataset.original || '';
+}
+
+/* ── Password strength ── */
+function checkStrength(val) {
+  const fill  = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  if (!val) {
+    if (fill)  fill.style.width = '0%';
+    if (label) label.textContent = '';
+    return;
+  }
+  let score = 0;
+  if (val.length >= 8)         score++;
+  if (/[A-Z]/.test(val))       score++;
+  if (/[0-9]/.test(val))       score++;
+  if (/[^A-Za-z0-9]/.test(val))score++;
+
+  const levels = [
+    { w:'25%',  c:'#C0392B', l:'Weak'   },
+    { w:'50%',  c:'#D4AC0D', l:'Fair'   },
+    { w:'75%',  c:'#2471A3', l:'Good'   },
+    { w:'100%', c:'#1E8449', l:'Strong' },
+  ];
+  const lvl = levels[Math.max(score - 1, 0)];
+  if (fill)  { fill.style.width = lvl.w; fill.style.background = lvl.c; }
+  if (label) { label.textContent = lvl.l; label.style.color = lvl.c; }
+}
+
+/* ── Change password ── */
+async function changePassword() {
+  const current = document.getElementById('currentPassword').value;
+  const newPass  = document.getElementById('newPassword').value;
+  const confirm  = document.getElementById('confirmPassword').value;
+  const token    = getMvToken();
+
+  if (!current)           { pToast('Enter your current password', 'error'); return; }
+  if (!newPass)           { pToast('Enter a new password', 'error');        return; }
+  if (newPass.length < 8) { pToast('Password must be at least 8 chars',    'error'); return; }
+  if (newPass !== confirm) { pToast('Passwords do not match', 'error');     return; }
+
+  if (!token) { pToast('Not logged in — please login first', 'error'); return; }
+
+  try {
+    const res = await fetch(`${PROFILE_API}/user/change-password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({ currentPassword: current, newPassword: newPass })
+    });
+
+    if (res.ok) {
+      pToast('Password changed successfully! 🔒');
+      clearPwdForm();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      pToast(err.message || 'Incorrect current password', 'error');
+    }
+  } catch(e) {
+    pToast('Cannot connect to server. Try again later.', 'error');
+  }
+}
+
+function clearPwdForm() {
+  ['currentPassword','newPassword','confirmPassword'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const fill  = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  if (fill)  fill.style.width = '0%';
+  if (label) label.textContent = '';
+}
+
+/* ── Logout ── */
+function doLogout() {
+  // Clear the same keys main.js uses
+  localStorage.removeItem('mv_user');
+  localStorage.removeItem('mv_token');
+  localStorage.removeItem('mv_cart');
+
+  // Also clear in-memory variable if accessible
+  if (typeof currentUser !== 'undefined') currentUser = null;
+
+  pToast('Logged out successfully!', 'info');
+  setTimeout(() => window.location.href = 'index.html', 1000);
+}
+
+/* ── Run AFTER main.js has executed ── */
+// Using setTimeout(0) ensures main.js DOMContentLoaded callbacks have already run
+// and currentUser / localStorage are fully set before we read them
+window.addEventListener('DOMContentLoaded', function() {
+  setTimeout(initProfile, 0);
+});
+</script>
+
+</body>
+</html>
